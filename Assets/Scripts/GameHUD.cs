@@ -34,7 +34,6 @@ public class GameHUD : MonoBehaviour
         deathText.text = "Death: " + RespawnManager.Instance.deathCount;
     }
 
-    // Dipanggil oleh FinishLine
     public void Finish()
     {
         if (finished) return;
@@ -44,14 +43,24 @@ public class GameHUD : MonoBehaviour
         clearPanel.SetActive(true);
         clearText.text = $"CLEAR!\nTime {timerText.text}\nDeath {RespawnManager.Instance.deathCount}x";
 
-        // Munculkan kursor supaya tombol Restart bisa diklik
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
     }
 
-    // Pasang di OnClick tombol Restart
     public void Restart()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+    public void QuitGame()
+    {
+    #if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;   
+    #else
+        Application.Quit();                                 
+    #endif
+    }
+    public void BackToTitle()
+    {
+        SceneManager.LoadScene("Title");
     }
 }

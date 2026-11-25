@@ -46,6 +46,7 @@ public class RespawnManager : MonoBehaviour
         StartCoroutine(RespawnRoutine());
         if (GameAudio.Instance != null) GameAudio.Instance.PlayDeath();
         if (DeathFlash.Instance != null) DeathFlash.Instance.Flash();
+        if (MemePopup.Instance != null) MemePopup.Instance.Show();
     }
 
     IEnumerator RespawnRoutine()
