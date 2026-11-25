@@ -13,6 +13,7 @@ public class Checkpoint : MonoBehaviour
         if (activated || !other.CompareTag("Player")) return;
 
         activated = true;
+        if (GameAudio.Instance != null) GameAudio.Instance.PlayCheckpoint();
         RespawnManager.Instance.SetCheckpoint(spawnPoint != null ? spawnPoint : transform);
     }
 }

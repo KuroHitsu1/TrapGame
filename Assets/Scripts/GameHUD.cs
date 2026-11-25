@@ -39,6 +39,7 @@ public class GameHUD : MonoBehaviour
     {
         if (finished) return;
         finished = true;
+        if (GameAudio.Instance != null) GameAudio.Instance.PlayClear();
 
         clearPanel.SetActive(true);
         clearText.text = $"CLEAR!\nTime {timerText.text}\nDeath {RespawnManager.Instance.deathCount}x";
