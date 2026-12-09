@@ -1,13 +1,19 @@
 using UnityEngine;
 
-// Memutar suara game (mati, checkpoint, clear).
+// Memutar backsound dan efek suara (mati, checkpoint, clear).
 // Pasang di GameObject kosong bernama "GameAudio" di scene Course.
 [RequireComponent(typeof(AudioSource))]
 public class GameAudio : MonoBehaviour
 {
     public static GameAudio Instance;
 
-    [Header("Seret file audio ke sini (boleh dikosongkan)")]
+    [Header("Backsound (diputar berulang selama bermain)")]
+    public AudioClip bgmClip;
+
+    [Range(0f, 1f)]
+    public float bgmVolume = 0.3f;
+
+    [Header("Efek suara (boleh dikosongkan)")]
     public AudioClip deathClip;
     public AudioClip checkpointClip;
     public AudioClip clearClip;
@@ -15,21 +21,42 @@ public class GameAudio : MonoBehaviour
     [Range(0f, 1f)]
     public float volume = 0.8f;
 
-    AudioSource source;
+    AudioSource sfxSource;
+    AudioSource bgmSource;
 
     void Awake()
     {
         Instance = this;
-        source = GetComponent<AudioSource>();
-        source.playOnAwake = false;
+
+        // Audio Source bawaan dipakai untuk efek suara
+        sfxSource = GetComponent<AudioSource>();
+        sfxSource.playOnAwake = false;
+
+        // Audio Source kedua khusus backsound
+        bgmSource = gameObject.AddComponent<AudioSource>();
+        bgmSource.clip = bgmClip;
+        bgmSource.loop = true;
+        bgmSource.volume = bgmVolume;
+        bgmSource.playOnAwake = false;
     }
 
-    public void PlayDeath() { Play(deathClip); }
-    public void PlayCheckpoint() { Play(checkpointClip); }
-    public void PlayClear() { Play(clearClip); }
-
-    void Play(AudioClip clip)
+    void Start()
     {
-        if (clip != null) source.PlayOneShot(clip, volume);
+        if (bgmClip != null) bgmSource.Play();
+    }
+
+    public void PlayDeath() { PlaySfx(deathClip); }
+    public void PlayCheckpoint() { PlaySfx(checkpointClip); }
+
+    public void PlayClear()
+    {
+        // Hentikan backsound supaya suara clear terdengar jelas
+        bgmSource.Stop();
+        PlaySfx(clearClip);
+    }
+
+    void PlaySfx(AudioClip clip)
+    {
+        if (clip != null) sfxSource.PlayOneShot(clip, volume);
     }
 }
